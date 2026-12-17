@@ -15,7 +15,7 @@ export const muatFont=async n=>{
 export const fontGaya=L=>muatFont(L.flatMap(s=>[s.head,s.body]));
 
 const bola=s=>`<i class="warna" style="background:conic-gradient(${[0,3,4,5].map((c,i)=>`${s.pal[c]} ${i*90}deg ${i*90+90}deg`).join(',')})"></i>`;
-export const kartu=s=>`<a class="kartu" href="/buat/${slug(s.name)}">${adegan(s)}${s.air?'<span class="lencana">Organik</span>':''}<b>${esc(s.name)}</b><div class="oleh">${bola(s)}<div><span class="redup">Kategori</span><br>${esc(CAT[s.cat])}</div></div><div class="bawah"><span class="redup">Cocok untuk</span><b>${GOAL[s.goals[0]]}</b></div></a>`;
+export const kartu=s=>`<a class="kartu" href="/buat/${slug(s.name)}">${adegan(s)}<b>${esc(s.name)}</b><div class="oleh">${bola(s)}<div><span class="redup">Kategori</span><br>${esc(CAT[s.cat])}</div>${s.air?'<span class="lencana">Organik</span>':''}</div><div class="bawah"><span class="redup">Cocok untuk</span><b>${GOAL[s.goals[0]]}</b></div></a>`;
 export const pil=s=>`<a href="/buat/${slug(s.name)}" tabindex="-1">${bola(s)}${esc(s.name)}</a>`;
 
 // Gambar bergerak saat disorot. Di layar sentuh, saat kartu terlihat

@@ -26,8 +26,8 @@ const lajur=(p,j)=>{
   const segar=()=>{
     const kerja=!['selesai','gagal'].includes(j.tahap),d=j.detik||(j.mulai?(Date.now()-j.mulai)/1000:0);
     if(j.tahap=='tulis')j.maju=Math.max(j.maju,.5*(1-Math.exp(-d/140)));
-    isi('header span',p.juara==j.model?'Pilihanmu':TAHAP[j.tahap]);el.classList.toggle('juara',p.juara==j.model);
-    isi('.tunggu b',j.tahap=='gagal'?'Gagal':Math.round(j.maju*100)+'%');isi('.tunggu p',j.kata);$('.tunggu p')?.classList.toggle('galat',j.tahap=='gagal');
+    isi('header span',p.juara==j.model?'Pilihanmu':j.kode=='batal'?'Dihentikan':TAHAP[j.tahap]);el.classList.toggle('juara',p.juara==j.model);
+    isi('.tunggu b',j.tahap=='gagal'?j.kode=='batal'?'Berhenti':'Gagal':Math.round(j.maju*100)+'%');isi('.tunggu p',j.kata);$('.tunggu p')?.classList.toggle('galat',j.tahap=='gagal');
     $('progress').value=j.maju;$('progress').hidden=!kerja;
     isi('[data-d=waktu]',j.mulai&&(kerja||j.detik)?lama(d):'–');isi('[data-d=token]',j.token?angka(j.token):'–');isi('[data-d=biaya]',j.biaya?(j.kira?'± ':'')+rupiah(j.biaya):'–');isi('[data-d=temuan]',j.temuan?(j.temuan.length?String(j.temuan.length):'Bersih'):'–');
     if(j.tahap=='rekam'&&j.layar&&!j.layar.isConnected){$('.layar').append(j.layar);$('.tunggu').hidden=true;$('.layar').style.height='auto';$('.layar').style.aspectRatio=SIZE[p.isian.rasio].join('/')}
