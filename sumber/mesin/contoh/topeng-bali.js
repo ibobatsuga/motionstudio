@@ -1,0 +1,13 @@
+const tedung=t=>{ // payung upacara: tiang, kubah emas, rumbai
+  kuas([[0,-300],[2,60],[0,560]],26,'#160606',{tebal:()=>1});kuas([[0,-300],[2,60],[0,560]],16,'#f2b632',{tebal:()=>1});
+  bidang([[0,-400,1],[60,-368],[170,-320],[262,-236],[290,-160,1],[150,-178],[0,-184],[-150,-178],[-290,-160,1],[-262,-236],[-170,-320],[-60,-368]],'#f2b632',{tinta:8});for(let i=0;i<5;i++)kuas([[0,-396],[(i-2)*58,-300],[(i-2)*128,-172]],6,'#160606');
+  for(let i=0;i<13;i++){const x=-276+i*46,s=8*Math.sin(t*2.2+i*.5);bidang([[x-22,-172,1],[x+22,-172,1],[x+20+s,-80],[x+s,-50,1],[x-20+s,-80]],i%2?'#fff0d0':'#1f6b4f',{tinta:5,bayang:0});bulat(x+s,-42,8,'#f2b632',{s:'#160606',w:3})}bidang([[-14,-396],[14,-396],[20,-430],[0,-480,1],[-20,-430]],'#f2b632',{tinta:6})};
+const gong=(t,k)=>{const r=1+.03*k*Math.sin(t*40);bidang([[-300,330,1],[-270,-280],[-230,-330],[230,-330],[270,-280],[300,330,1],[240,330,1],[216,-250],[-216,-250],[-240,330,1]],'#a3161a',{tinta:8});for(const s of [-1,1])for(let i=0;i<4;i++)bulat(s*258,-180+i*120,13,'#f2b632',{s:'#160606',w:4});kuas([[-70,-260],[-60,-160]],8,'#160606');kuas([[70,-260],[60,-160]],8,'#160606');
+  taruh(0,30,0,r,()=>{bulat(0,0,196,'#c47f1c',{s:'#160606',w:9});bulat(0,0,160,'#f2b632',{s:'#160606',w:4});bulat(0,0,92,'#d99a26',{s:'#160606',w:4});bulat(0,0,54,'#ffd873',{s:'#160606',w:6});for(let i=0;i<20;i++)bulat(Math.cos(i*.314)*178,Math.sin(i*.314)*178,6,'#160606')})};
+const ketuk=t=>{const q=(t*1.25)%1;return Math.min(1,q*8)*Math.exp(-q*5)*lim((1-q)*8)*1.6};
+function draw(t){
+  if(t<10.15){const k=ketuk(t);langit({t});sinar(t,540,1120,{warna:'#f2b632',a:.20,n:26,r0:120});topeng(t,540,mix(1500,1130,p(t,-1.4,2,out)),1.26+.03*k,{jenis:'barong',mulut:t<5?.15+.4*k:.5+.5*Math.sin(t*6),lirik:[mix(-.9,.9,lim(.5+1.6*Math.sin(t*1.9))),.2]});patra(t)}
+  else if(t<20.15){langit({t,atas:'#0f3d2d',tengah:'#1f6b4f',bawah:'#2f8a66'});const a=p(t,15.1,16.2);benda(700,760,()=>gong(t,ketuk(t)),540,1560,{z:.9});topeng(t,mix(540,230,a),mix(1020,1040,a),mix(1.22,.66,a)*pegas(t,10.2,1.4,4),{jenis:'tua',r:-5*a});topeng(t,mix(1500,690,a),1060,1.08,{jenis:'dalem',r:4});kain(t,{motif:'poleng',lipat:.5,kotak:[-60,1780,1140,2020]})}
+  else{langit({t});kain(t,{motif:'prada',lipat:.7,kosong:[-60,-60,1140,720],sudut:10});for(const s of [0,1])benda(720,1120,()=>tedung(t+s),s?915:165,1230,{z:.86,r:s?3:-3});topeng(t,540,1370,.95*pegas(t,20.4,1.4,4),{jenis:'barong',mulut:.4+.4*Math.sin(t*3)})}
+  teks('Siapa di balik topeng?',540,340,100,t,-.4,4.6);teks('Barong buka pesta',540,340,104,t,5.2,10.1);teks('Yang tua menyimpan bijak',540,350,88,t,10.5,14.9);teks('yang muda tetap tenang',540,350,100,t,15.5,20.1);teks('Semua wajah',540,330,124,t,20.6,0);teks('punya cerita',540,470,90,t,21.6,0,{f:B});
+  sapu(t,9);sapu(t,19)}

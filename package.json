@@ -1,0 +1,18 @@
+{
+  "name": "motionstudio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "5150 Motion Studio: 115 gaya motion graphic, dua model AI, voice-over, MP4 direkam di peramban.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node alat/bangun.mjs",
+    "dev": "node alat/lokal.mjs",
+    "uji": "node alat/uji.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@google/genai": "^3.11.1",
+    "openai": "^7.77.0"
+  }
+}
