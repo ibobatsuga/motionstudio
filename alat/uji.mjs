@@ -42,4 +42,20 @@ test('suara menjadi WAV',async()=>{
 test('halaman ditutup, permintaan berhenti',async()=>{
   const h=new AbortController(),r=await minta(tulis,pesan('LAMBAT\n# Gaya: Pinisi Laut'),{signal:h.signal}),b=r.body.getReader();await b.read();h.abort();
   const t=Date.now();for(;;){const {done}=await b.read().catch(()=>({done:true}));if(done)break}assert.ok(Date.now()-t<1500)});
+test('mode lokal: Claude Code tanpa kode akses dan tanpa SakelarAI',async()=>{
+  const fs=await import('node:fs'),catat=process.env.TMPDIR+'/catatan-claude.json',akhir=async(isi,o)=>(await baris(await minta(tulis,isi,o))).at(-1);
+  Object.assign(process.env,{MESIN:'claude-code',CLAUDE_BIN:import.meta.dirname+'/claude-tiruan.mjs',CATATAN_CLAUDE:catat});delete process.env.SAKELAR_API_KEY;sesi='';
+  try{
+    assert.deepEqual(await (await minta(masuk)).json(),{masuk:true,kodeSiap:true,mesin:'claude-code',gemini:true});
+    const n=catatan.length,b=await baris(await minta(tulis,{model:'claude',pesan:[{peran:'orang',isi:'# Gaya: Pinisi Laut'},{peran:'model',isi:'kode lama'},{peran:'orang',isi:'Perbaiki',gambar:'QUJD'}]})),s=b.at(-1).selesai;
+    assert.match(b.map(x=>x.t||'').join(''),/function draw\(t\)/);assert.deepEqual(s,{alasan:'selesai',token:{masuk:1203,cache:500,keluar:40},kira:false,biaya:0});assert.equal(catatan.length,n);
+    const {args,pesan:diterima}=JSON.parse(fs.readFileSync(catat,'utf8')),ada=(k,v)=>args[args.indexOf(k)+1]===v;
+    assert.ok(ada('--tools','')&&ada('--setting-sources','')&&ada('--model','claude-opus-5-5')&&args.includes('--strict-mcp-config')&&args.includes('--no-session-persistence'));
+    const [teks,gambar]=diterima.message.content;assert.match(teks.text,/<jawabanmu_sebelumnya>\nkode lama\n<\/jawabanmu_sebelumnya>[\s\S]*Perbaiki/);assert.equal(gambar.source.data,'QUJD');
+    assert.equal((await akhir(pesan('POTONG'))).selesai.alasan,'terpotong');assert.equal((await akhir(pesan('LOGIN'))).galat.kode,'kunci');
+    assert.equal((await minta(tulis,pesan('Halo','gpt'))).status,400);
+    assert.equal((await minta(tulis,pesan('Halo'),{headers:{'sec-fetch-site':'cross-site'}})).status,403);
+    const h=new AbortController(),r=await minta(tulis,pesan('LAMBAT'),{signal:h.signal}),rd=r.body.getReader();await rd.read();h.abort();
+    const t=Date.now();for(;;){const {done}=await rd.read().catch(()=>({done:true}));if(done)break}assert.ok(Date.now()-t<1500)}
+  finally{delete process.env.MESIN;process.env.SAKELAR_API_KEY='kunci-sakelar'}});
 test('selesai',()=>setTimeout(()=>process.exit(process.exitCode||0),50));

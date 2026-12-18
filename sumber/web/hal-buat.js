@@ -55,10 +55,11 @@ const hasil=(el,p,ulang)=>{
 
 // ---------- Langkah 2 dan 3: formulir ----------
 const formulir=(el,s,mulai)=>{
+  if(sesi.mesin)D.model='claude';
   if(!D.topik||STYLES.some(x=>x.topics.includes(D.topik)))D.topik=s.topics[0];
   if(!D.tujuan||!D.sentuh)D.tujuan=s.goals[0];
   const teks=(id,l,ph,maks,h='')=>`<label><span>${l}</span><input id="${id}" maxlength="${maks}" placeholder="${esc(ph)}" value="${esc(D[id])}">${h}</label>`;
-  el.innerHTML=`<h1>Buat video</h1>${tahap(1)}${kabarJalan()}${!bisa?'<div class="kabar buruk">Peramban ini belum bisa merekam MP4. Pakai Chrome, Edge, atau Safari terbaru.</div>':''}${sesi.masuk&&!sesi.sakelar?'<div class="kabar buruk">SAKELAR_API_KEY belum diisi di Vercel. Video belum bisa dibuat.</div>':''}
+  el.innerHTML=`<h1>Buat video</h1>${tahap(1)}${kabarJalan()}${!bisa?'<div class="kabar buruk">Peramban ini belum bisa merekam MP4. Pakai Chrome, Edge, atau Safari terbaru.</div>':''}${sesi.masuk&&!sesi.sakelar&&!sesi.mesin?'<div class="kabar buruk">SAKELAR_API_KEY belum diisi di Vercel. Video belum bisa dibuat.</div>':''}
   <div class="dua-kolom"><form class="isian" novalidate>
   <fieldset><legend>Isi video</legend>
     <div><label><span>Topik</span><input id="topik" maxlength="120" autocomplete="off" aria-describedby="topikSalah" value="${esc(D.topik)}"></label><p class="ket galat" id="topikSalah" hidden>Isi topik dulu, minimal 3 huruf.</p><div class="keping">${s.topics.map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>
@@ -71,7 +72,7 @@ const formulir=(el,s,mulai)=>{
   <fieldset><legend>Suara</legend><label class="saklar"><input type="checkbox" id="suara"${D.suara?' checked':''}><i></i><span>Pakai voice-over</span></label>
     <div id="bagianSuara" style="display:grid;gap:22px"><div class="sebar"><label><span>Pengisi suara</span><select id="pengisi">${pilihan(PENGISI.map(([n,w])=>[n,`${n}, ${w}`]),D.pengisi)}</select></label>${teks('logat','Cara bicara','Hangat, pelan, tersenyum',120)}</div>
     <div><label><span>Naskah</span><textarea id="naskah" rows="6" maxlength="3000" placeholder="Satu kalimat per baris. Kosongkan supaya ditulis AI.">${esc(D.naskah)}</textarea></label><p class="ket" id="ketNaskah" aria-live="polite"></p><div class="aksi" style="justify-content:start;margin-top:14px;gap:10px"><button class="t pucat kecil" type="button" id="tulisNaskah">Tulis dengan AI</button><button class="t tepi kecil" type="button" id="dengar">Dengarkan contoh</button></div></div></div></fieldset>
-  <fieldset><legend>Model</legend><div class="model" role="radiogroup" aria-label="Model">${[['dua','Bandingkan keduanya','Brief, gambar acuan, dan suara yang sama persis. Biaya keduanya dijumlah.'],['gpt',MODEL.gpt,'Rp96.000 masuk, Rp480.000 keluar per 1 juta token.'],['claude',MODEL.claude,'Rp36.000 masuk, Rp144.000 keluar per 1 juta token.']].map(([k,j,t])=>`<label><input type="radio" name="model" value="${k}"${k==D.model?' checked':''}><span><b>${j}</b><small>${t}</small></span></label>`).join('')}</div></fieldset>
+  <fieldset><legend>Model</legend><div class="model" role="radiogroup" aria-label="Model">${(sesi.mesin?[['claude',MODEL.claude+' lewat Claude Code','Jalan di komputer ini dengan login Claude-mu. Tanpa biaya API.']]:[['dua','Bandingkan keduanya','Brief, gambar acuan, dan suara yang sama persis. Biaya keduanya dijumlah.'],['gpt',MODEL.gpt,'Rp96.000 masuk, Rp480.000 keluar per 1 juta token.'],['claude',MODEL.claude,'Rp36.000 masuk, Rp144.000 keluar per 1 juta token.']]).map(([k,j,t])=>`<label><input type="radio" name="model" value="${k}"${k==D.model?' checked':''}><span><b>${j}</b><small>${t}</small></span></label>`).join('')}</div></fieldset>
   <details><summary>Prompt lengkap</summary><textarea id="prompt" readonly spellcheck="false" aria-label="Prompt"></textarea><button class="t tepi kecil" type="button" id="salin" style="margin-top:10px">Salin prompt</button></details>
   </form>
   <aside class="lihat"><div id="panggung"><div id="bidik"></div></div><div class="papan"><h2>${esc(s.name)}</h2><p>${esc(s.desc)}</p><p>${esc(CAT[s.cat])}. ${s.air?'Mesin organik.':'Mesin vektor.'}</p><a class="lebih" href="/gaya">Ganti gaya ${ikon('kanan')}</a></div><div class="kirim"><button class="t" type="button" id="mulai"${bisa?'':' disabled'}>Buat video ${ikon('panah')}</button><p id="kata" role="status"></p></div></aside></div>`;
@@ -115,7 +116,7 @@ const formulir=(el,s,mulai)=>{
       t.disabled=false;t.textContent=asal}};
   $('mulai').onclick=()=>{if(!topikOk()||perluMasuk())return;
     if(sibuk())return kata('kata',`Masih membuat ${proyek.kini.gaya.name}. Tunggu atau hentikan dulu.`,1);
-    if(D.suara&&!sesi.gemini)return kata('kata','GEMINI_API_KEY belum diisi di Vercel. Matikan voice-over atau isi dulu.',1);
+    if(D.suara&&!sesi.gemini)return kata('kata',`GEMINI_API_KEY belum diisi di ${sesi.mesin?'.env.local':'Vercel'}. Matikan voice-over atau isi dulu.`,1);
     buat(s,D);mulai()};
   const henti=new AbortController();tambahan();fontGaya([s]);lukis();
   const pas=new ResizeObserver(lukis);pas.observe($('panggung'));document.fonts.addEventListener('loadingdone',muat,{signal:henti.signal});

@@ -6,6 +6,8 @@ export const MODEL={
   gpt:{id:'openai/gpt-6.3-astra',masuk:96000,keluar:480000,cache:5400},
   claude:{id:'anthropic/claude-opus-5.5',masuk:36000,keluar:144000,cache:9000}};
 export const SAKELAR=process.env.SAKELAR_BASE_URL||'https://api.sakelar.ai';
+// Mode lokal (npm start): model dijalankan Claude Code di komputer ini, server hanya untuk 127.0.0.1
+export const lokal=()=>process.env.MESIN=='claude-code';
 
 export const galat=(status,kode,pesan)=>Response.json({galat:{kode,pesan}},{status});
 const LAMA=30*864e5,kode=()=>process.env.KODE_AKSES||'';
@@ -22,9 +24,11 @@ export const masuk=req=>{
 // Syarat tiap permintaan berbayar. Mengembalikan jawaban galat atau null
 export const jaga=(req,kunci)=>{
   if(req.method!='POST')return galat(405,'metode','Pakai POST.');
-  if(!kodeSiap())return galat(503,'belum-siap','KODE_AKSES belum diisi di server, minimal 12 karakter.');
-  if(!masuk(req))return galat(401,'masuk','Masuk dulu untuk memakai studio.');
-  if(!process.env[kunci])return galat(503,'belum-siap',`${kunci} belum diisi di server.`);
+  // Tanpa kode akses di mode lokal. Permintaan dari situs lain di peramban yang sama tetap ditolak
+  if(lokal()){if(!['same-origin','none',null].includes(req.headers.get('sec-fetch-site')))return galat(403,'asal','Hanya dari halaman studio ini.')}
+  else{if(!kodeSiap())return galat(503,'belum-siap','KODE_AKSES belum diisi di server, minimal 12 karakter.');
+    if(!masuk(req))return galat(401,'masuk','Masuk dulu untuk memakai studio.')}
+  if(kunci&&!process.env[kunci])return galat(503,'belum-siap',`${kunci} belum diisi di server.`);
   return null};
 // Galat dari SDK penyedia menjadi pesan yang bisa ditindaklanjuti
 export const terjemah=(e,penyedia)=>{

@@ -6,6 +6,7 @@
   "description": "5150 Motion Studio: 115 gaya motion graphic, dua model AI, voice-over, MP4 direkam di peramban.",
   "engines": { "node": ">=22" },
   "scripts": {
+    "start": "node alat/lokal.mjs --claude-code",
     "build": "node alat/bangun.mjs",
     "dev": "node alat/lokal.mjs",
     "uji": "node alat/uji.mjs"
