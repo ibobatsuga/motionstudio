@@ -32,10 +32,10 @@ if(salah.length){console.error(salah.join('\n'));process.exit(1)}
 fs.rmSync(O,{recursive:true,force:true});
 for(const f of fs.readdirSync(path.join(S,'web')))tulis(f.endsWith('.js')?'js/'+f:f,f=='index.html'?baca('web/'+f).replace('<!--SARING-->',()=>baca('adegan/saring.svg')):f=='gaya.css'?baca('web/'+f)+baca('adegan/gaya.css'):fs.readFileSync(path.join(S,'web',f)));
 tulis('js/data.js',`export const CATS=${J(cats)};\nexport const STYLES=[\n${styles.map(J).join(',\n')}\n];\nexport const TEBAL=${J(tebal)};\nexport const adegan=(()=>{\n${gambar}\nreturn adegan})();\n`);
-const pandu=baca('mesin/petunjuk-air.js').replace('/*PANDU*/',()=>['rupa','kain','kertas','kriya'].map(f=>baca(`mesin/petunjuk-${f}.js`)).join('\n')+styles.filter(s=>s.air&&s.air!='air').map(s=>`PANDU[${J(s.name)}].contoh=${J(baca(`mesin/contoh/${s.air}.js`).trim())};`).join('\n'));
+const pandu=baca('mesin/petunjuk-air.js').replace('/*PANDU*/',()=>['rupa','kain','kertas','kriya','nusa'].map(f=>baca(`mesin/petunjuk-${f}.js`)).join('\n')+styles.filter(s=>s.air&&s.air!='air').map(s=>`PANDU[${J(s.name)}].contoh=${J(baca(`mesin/contoh/${s.air}.js`).trim())};`).join('\n'));
 tulis('js/petunjuk.js',baca('mesin/petunjuk.js').replace('/*AIR*/',()=>pandu));
 tulis('mesin/mesin.js',baca('mesin/mp4-muxer.min.js')+'\n'+baca('mesin/mesin.js'));
-tulis('mesin/air.js','\n'+baca('mesin/air.js').replace('/*RUPA*/',()=>['rupa','rupa-kain','rupa-tokoh','rupa-kertas','rupa-kerajinan','rupa-bahan','rupa-kriya'].map(f=>baca(`mesin/${f}.js`)).join('\n')));
+tulis('mesin/air.js','\n'+baca('mesin/air.js').replace('/*RUPA*/',()=>['rupa','rupa-kain','rupa-tokoh','rupa-kertas','rupa-kerajinan','rupa-bahan','rupa-kriya','rupa-nusa'].map(f=>baca(`mesin/${f}.js`)).join('\n')));
 tulis('mesin/acuan/air.jpg',fs.readFileSync(path.join(S,'mesin/air.jpg')));
 for(const f of organik)tulis(`mesin/acuan/${f}.jpg`,fs.readFileSync(path.join(S,`mesin/contoh/${f}.jpg`)));
 console.log(`${styles.length} gaya, ${cats.length} kategori, ${styles.filter(s=>s.air).length} organik`);

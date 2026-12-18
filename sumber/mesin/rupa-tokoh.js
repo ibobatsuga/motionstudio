@@ -2,7 +2,7 @@
 // M = [a,b,c,d,x,y]. Tiap bagian badan satu gambar dengan poros di pusatnya
 const pasang=(x,y,z,r=0,f=1)=>{const a=r*Math.PI/180,c=Math.cos(a)*z,s=Math.sin(a)*z;return [c*f,s*f,-s,c,x,y]};
 const sendi=(M,x,y,r=0)=>{const a=r*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [M[0]*c+M[2]*s,M[1]*c+M[3]*s,-M[0]*s+M[2]*c,-M[1]*s+M[3]*c,M[4]+M[0]*x+M[2]*y,M[5]+M[1]*x+M[3]*y]};
-const tempelM=(g,M,o={})=>{const q=g.q||1;campurMode('lapis');pakai(__P.tempel,{al:1,buka:2,tutup:0,cap:0,...o,G:g.t,q0:[M[4],M[5]],z:[g.w,g.h],m:M.slice(0,4).map(v=>v/q)});gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+const tempelM=(g,M,o={})=>{if(RP.tempelM)return RP.tempelM(g,M,o);const q=g.q||1;campurMode('lapis');pakai(__P.tempel,{al:1,buka:2,tutup:0,cap:0,...o,G:g.t,q0:[M[4],M[5]],z:[g.w,g.h],m:M.slice(0,4).map(v=>v/q)});gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
 const cermin=v=>[...v,...[...v].reverse().filter(q=>Math.abs(q[0])>.5).map(([x,y,s])=>[-x,y,s])];
 // Pita tertutup di sepanjang garis, tebal berubah
 const pitaB=(v,lebar,c,o)=>{const [A,B]=tepiPita(v,lebar,1,18);return bidang([...A,...B.reverse()],c,o)};
