@@ -1,0 +1,7 @@
+// Neon Papan: warung malam. Papan nama menyala, panggung terbuka, lalu toko yang buka sampai pagi
+function draw(t){const j=(a,b)=>p(t,a,b,'lurus');langit({t,nyala:.35+.65*p(t,-.4,1.4)});
+  if(t<10.15){kabelNeon(t,[[90,520],[190,610],[330,560],[430,640]],{k:j(-.8,.6)});papanNeon(t,540,930,860,520,{jatuh:1,nyala:j(-.7,2.2),judul:'Warung',bawah:'kopi dan mi rebus'});neonIkon(t,250,1470,1.15,{k:j(2,3.4),jenis:'mangkuk',warna:['#ff4fa3','#ffd85a','#43e8ff']});neonIkon(t,560,1500,1,{k:j(3,4.4),jenis:'kopi',warna:['#43e8ff','#ff4fa3']});neonIkon(t,850,1480,1.05,{k:j(4,5.4),jenis:'bulan',warna:['#ffd85a','#43e8ff']})}
+  else if(t<20.15){panggungMik(t,540,1130,1,{k:j(10.2,10.8),nyala:p(t,10.6,12),orang:p(t,14.6,15.6,'lurus')});neonIkon(t,190,700,.95,{k:j(11.4,12.8),jenis:'nada',warna:['#43e8ff','#ff4fa3']});neonIkon(t,890,720,1,{k:j(12.4,13.8),jenis:'gitar',warna:['#ff4fa3','#ffd85a','#43e8ff']});neonIkon(t,180,1130,.7,{k:j(15.4,16.6),jenis:'bintang',warna:['#ffd85a']})}
+  else{tokoMalam(t,540,1400,1,{k:j(20.2,20.8),nyala:p(t,20.6,21.8),isi:'kopi'});jamNeon(t,300,690,.52,{k:j(21,22.4),jam:mix(22,29,p(t,22,27.5))});lampuKejar(t,800,800,430,290,{k:j(21.6,22.6),bentuk:'panah',sudut:90});neonKata(t,'24 jam',330,950,150,{k:j(22,23.4),warna:'#43e8ff'})}
+  teks('Lampu menyala',540,340,120,t,-.4,4.6);teks('perut ikut bangun',540,340,112,t,5.2,10.1);teks('Mikrofon terbuka',540,340,112,t,10.6,15);teks('siapa saja boleh',540,340,116,t,15.5,20.1);teks('Buka sampai pagi',540,340,112,t,20.6);
+  sapu(t,9);sapu(t,19)}

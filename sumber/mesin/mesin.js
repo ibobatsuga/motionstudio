@@ -63,6 +63,10 @@ let __K,__V,__k1;
 // Warna 24×6 petak di kotak teks, untuk tahu apakah teks tertimpa benda sesudahnya
 const __intip=([a,b,d,e])=>{const x=Math.max(0,a),y=Math.max(0,b),w=Math.min(W,d)-x,h=Math.min(H,e)-y;if(w<3||h<3)return null;__k1||=new OffscreenCanvas(24,6).getContext('2d',{willReadFrequently:true});__k1.imageSmoothingQuality='high';__k1.drawImage(__K,x,y,w,h,0,0,24,6);const q=__k1.getImageData(0,0,24,6).data,l=[];for(let i=0;i<576;i+=4)l.push([q[i],q[i+1],q[i+2]]);return l};
 const __kirim=(o,t=[])=>self.postMessage(o,t);
+// Alat sutradara. ancang: mundur dulu, melesat, lalu meluncur berhenti. susul: ayunan bagian lepas yang tertinggal dari gerak itu
+const ancang=(t,a,b,besar=.12)=>{const u=lim((t-a)/(b-a)),w=.36;if(u<w){const x=u/w;return -besar*x*x*(3-2*x)}const x=(u-w)/(1-w);return mix(-besar,1,1-(1-x**1.4)**3.2)};
+const susul=(t,a,b,{ayun=1.6,redam=.22}={})=>{const w=2*Math.PI*ayun,wd=w*Math.sqrt(1-redam*redam),L=Math.min(4,4.2/(redam*w));if(t<=a||t>=b+L)return 0;let s=0,n=0;for(let i=0;i<48;i++){const x=(i+.5)/48*L,y=Math.exp(-redam*w*x)*Math.sin(wd*x);s+=ancang(t-x,a,b)*y;n+=y}return s/n-ancang(t,a,b)};
+const kamera=(...a)=>__A?.kamera(...a),fokus=(...a)=>__A?.fokus(...a);
 const __lukis=(t,rekam)=>{if(__A){__A.lukis(t,__V.draw,rekam?1/FPS:0);if(!rekam)__A.salin();return}X.reset();X.fillStyle=P[0];X.fillRect(0,0,W,H);__V.draw(t)};
 const __baris=e=>{const s=String(e?.stack||''),m=s.match(/:(\d+):(\d+)/),b=__A&&[...s.matchAll(/:(\d+):\d+/g)].find(v=>+v[1]>__AWAL);return b?+b[1]-__AWAL:m?+m[1]-__AWAL:0};
 const __siap=async o=>{
@@ -103,7 +107,7 @@ const __cek=async o=>{
   }
   // Mesin air: cari pergantian adegan yang patah, yaitu perubahan besar yang terjadi di satu bingkai saja
   if(__A){const cuplik=t=>{__lukis(t);c.drawImage(__K,0,0,36,64);return c.getImageData(0,0,36,64).data},beda=(a,b)=>{let s=0;for(let i=0;i<a.length;i+=4)s+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);return s/a.length*4};
-    for(let i=0;i<ubah.length;i++){const s=[ubah[i-1],ubah[i+1]].filter(v=>v!=null),b=ubah[i];if(b<14||b<2.2*Math.min(...s))continue;let a=i*J,e=a+J,A=cuplik(a),E=cuplik(e);const penuh=beda(A,E);while(e-a>.02){const m=(a+e)/2,M=cuplik(m);if(beda(A,M)>beda(M,E)){e=m;E=M}else{a=m;A=M}}const d=__A.langkah?1/__A.langkah:e-a,s1=Math.max(beda(cuplik(a-d),A),beda(E,cuplik(e+d)));if(beda(A,E)>Math.max(.6*penuh,3*s1+4))catat('adegan berganti mendadak tanpa peralihan','',Math.round(e*100)/100)}}
+    for(let i=0;i<ubah.length;i++){const s=[ubah[i-1],ubah[i+1]].filter(v=>v!=null),b=ubah[i];if(b<(__A.patah||14)||b<2.2*Math.min(...s))continue;__kirim({maju:1});let a=i*J,e=a+J,A=cuplik(a),E=cuplik(e);const penuh=beda(A,E);while(e-a>.02){const m=(a+e)/2,M=cuplik(m);if(beda(A,M)>beda(M,E)){e=m;E=M}else{a=m;A=M}}const d=__A.langkah?1/__A.langkah:e-a,s1=Math.max(beda(cuplik(a-d),A),beda(E,cuplik(e+d)));if(beda(A,E)>Math.max(.6*penuh,3*s1+4))catat('adegan berganti mendadak tanpa peralihan','',Math.round(e*100)/100)}}
   for(const [s,d] of lama){const n=s.split(/\s+/).length;if(d<.3*n+.3)catat(`teks hanya terbaca ${d} detik untuk ${n} kata`,s,0)}
   // Lembar contoh: 12 frame
   const n=12,kol=W>H?3:W==H?4:6,br=n/kol,lw=Math.round(W>H?560:W==H?400:300),lh=Math.round(lw*H/W),g=new OffscreenCanvas(kol*lw,br*(lh+34)),G=g.getContext('2d');G.fillStyle='#fff';G.fillRect(0,0,g.width,g.height);

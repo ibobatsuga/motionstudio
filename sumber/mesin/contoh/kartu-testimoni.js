@@ -1,0 +1,7 @@
+// Kartu Testimoni: satu kutipan besar, kartu berganti seperti dikocok, lalu nilai akhir dan deretan pelanggan
+function draw(t){langit({t});
+  if(t<10.15){if(t<5.2){bendaJasa(t,540,790,.72,{k:p(t,.1,.9)-p(t,4.5,5.1),jenis:'katering'});kartuUlasan(t,540,1340,900,'Nasinya hangat, lauknya lengkap, dan datang tepat waktu.',{k:p(t,.7,1.5)-p(t,4.6,5.2),maju:p(t,1.3,3.6,'lurus'),nama:'Bu Ratna',peran:'Katering arisan',orang:'ibu',bintang:5})}else{potretOrang(t,540,800,190,{k:p(t,5.2,6),jenis:'ibu'});barisBintang(t,540,1090,5,{k:p(t,5.8,7),besar:52});kartuUlasan(t,540,1440,900,'Tamu saya minta nomornya semua!',{k:p(t,6.4,7.2),maju:p(t,7,8.6,'lurus'),warna:'#1c7c63',ukuran:78})}}
+  else if(t<20.15){tumpukKartu(t,540,1200,[['AC dingin lagi dalam satu jam.','Pak Hadi','bapak','Servis AC rumah'],['Teknisinya rapi dan sopan.','Sinta','gadis','Servis AC kos'],['Harga jelas dari awal.','Bu Tuti','nenek','Cuci AC tahunan']],{k:p(t,10.2,11.2),maju:p(t,12.6,13.6)+p(t,15.8,16.8)})}
+  else{nilaiUlasan(t,540,900,{k:p(t,20.2,22),nilai:4.9,ulasan:'2.140 ulasan'});deretPotret(t,540,1350,{k:p(t,21.4,23),tambah:'+2rb'});bendaJasa(t,540,1640,.5,{k:p(t,23,23.8),jenis:'ac'})}
+  teks('Kata mereka',540,300,124,t,-.4,4.8);teks('setelah mencoba',540,300,112,t,5.2,10.1);teks('Bukan sekali',540,300,124,t,10.6,15);teks('tapi berkali-kali',540,300,112,t,15.4,20.1);teks('Giliran Anda',540,300,124,t,20.6);
+  sapu(t,9);sapu(t,19)}

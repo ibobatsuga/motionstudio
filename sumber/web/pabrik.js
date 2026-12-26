@@ -61,7 +61,9 @@ const mesin=(j,cmd,kode,o,maju)=>giliran(async()=>{
     if(j.ctl.signal.aborted)return no({kode:'batal',pesan:'Dihentikan.'});
     const isi=KUNCI+inti+(o.air?air:'')+'\nconst __buat=(postMessage,close)=>{"use strict";'+(o.air?'const {'+(o.alat||o.alatAir)+'}=AIR.alat;':'')+'\n',awal=isi.split('\n').length-1;
     const url=URL.createObjectURL(new Blob([`const __AWAL=${awal+1};\n`+isi+kode+'\n;return {draw}};'],{type:'text/javascript'})),w=new Worker(url);let T;
-    const tutup=f=>v=>{clearTimeout(T);w.terminate();URL.revokeObjectURL(url);f(v)},jaga=()=>{clearTimeout(T);T=setTimeout(()=>tutup(ok)({galat:{jenis:'kode',pesan:'draw(t) macet atau terlalu lambat'}}),25000)};
+    const tutup=f=>v=>{clearTimeout(T);w.terminate();URL.revokeObjectURL(url);f(v)},
+      // Di latar belakang, peramban bisa membekukan halaman lebih dari semenit. Itu bukan kode yang macet
+      jaga=(sabar=0)=>{clearTimeout(T);const t0=Date.now();T=setTimeout(()=>sabar<8&&(document.hidden||Date.now()-t0>27000)?jaga(sabar+1):tutup(ok)({galat:{jenis:'kode',pesan:'draw(t) macet atau terlalu lambat'}}),25000)};
     j.ctl.signal.addEventListener('abort',()=>tutup(no)({kode:'batal',pesan:'Dihentikan.'}),{once:true});
     w.onerror=e=>{e.preventDefault();tutup(ok)({galat:{jenis:'kode',pesan:e.message||'kode tidak bisa dibaca',baris:e.lineno-awal-1}})};
     w.onmessage=({data:d})=>{if(d.maju!=null){jaga();maju?.(d)}else tutup(ok)(d)};
@@ -86,7 +88,7 @@ const satu=async(p,j,o,kartu)=>{
       const {temuan,lembar}=r.cek;if(!baik||temuan.length<=baik.temuan.length)baik={kode,temuan};
       if(tinjau>1||(!temuan.length&&tinjau&&!o.air))break;tinjau++;
       lapor(j,'cek',.6+tinjau*.04,temuan.length?`Membetulkan ${temuan.length} temuan.`:'Meninjau hasil gambarnya.');
-      const k=await perbaiki(j,o,kode,`Kode berjalan. Gambar terlampir adalah 12 frame berurutan dari video, dengan waktunya. Lihat tiap frame seperti sutradara yang ketat: benda menutupi teks, bagian melayang atau terputus, bentuk yang tidak dikenali, layar lengang, benda utama terlalu kecil, adegan yang tampak sama, gaya yang belum terasa.${temuan.length?'\nPemeriksaan otomatis menemukan:\n- '+temuan.slice(0,14).join('\n- '):''}\nBetulkan semua masalah nyata, dahulukan yang paling terlihat.${o.air&&tinjau>1?' Ini hasil setelah perbaikanmu. Pastikan perbaikan tadi tidak merusak gambar atau alur. Ubah hanya yang benar-benar salah. Kalau semua sudah baik, balas OK saja.':''}`,await b64(lembar)).catch(lewati(1));
+      const k=await perbaiki(j,o,kode,`Kode berjalan. Gambar terlampir adalah 12 frame berurutan dari video, dengan waktunya. Lihat tiap frame seperti sutradara yang ketat: benda menutupi teks, bagian melayang atau terputus, bentuk yang tidak dikenali, layar lengang, benda utama terlalu kecil, adegan yang tampak sama, gaya yang belum terasa. Tutup teksnya: apakah orang asing tahu ini apa dan apa yang terjadi? Apakah awal, puncak, dan akhirnya jelas berbeda, dan mata langsung jatuh ke tokoh? Tentukan tiga hal yang tampak paling murah, lalu betulkan.${temuan.length?'\nPemeriksaan otomatis menemukan:\n- '+temuan.slice(0,14).join('\n- '):''}\nBetulkan semua masalah nyata, dahulukan yang paling terlihat.${o.air&&tinjau>1?' Ini hasil setelah perbaikanmu. Pastikan perbaikan tadi tidak merusak gambar atau alur. Ubah hanya yang benar-benar salah. Kalau semua sudah baik, balas OK saja.':''}`,await b64(lembar)).catch(lewati(1));
       if(!k)break;kode=k}
     lapor(j,'rekam',.72,'Menunggu giliran merekam.');
     const r=await mesin(j,'rekam',baik.kode,o,({maju,b})=>{

@@ -1,0 +1,7 @@
+// Ponsel Melayang: obrolan keluar dari layar, layar bergeser ke peta dengan notifikasi, lalu tombol ditekan di layar beranda
+function draw(t){langit({t});
+  if(t<10.15){ponselApung(t,540,1160,1.08,{k:p(t,.1,1.4),layar:'obrolan',maju:p(t,.2,5.4,'lurus')});gelembungObrolan(t,235,860,'Sudah\nsampai?',{k:p(t,2.4,3)});gelembungObrolan(t,850,1130,'Sebentar\nlagi!',{k:p(t,4,4.6),sisi:'kanan'});ikonApung(t,190,1420,1,{k:p(t,5.6,6.3),jenis:'hati',warna:'#2746c7'});ikonApung(t,890,1500,.9,{k:p(t,6.1,6.8),jenis:'kirim'})}
+  else if(t<20.15){ponselApung(t,540,1190,1.08,{k:p(t,10.2,11.2),layar:'beranda',maju:p(t,10.8,12.6),layar2:'peta',ganti:p(t,13,13.9),maju2:p(t,13.8,17),putarY:mix(24,-22,p(t,12.6,15))});kartuNotif(t,540,770,'Lokasi dibagikan','Rara 5 menit lagi',{k:p(t,16,16.8),ikon:'lonceng'});ikonApung(t,180,1520,1,{k:p(t,17,17.7),jenis:'petir',warna:'#2746c7'})}
+  else{ponselApung(t,540,1080,1,{k:p(t,20.2,21.2),layar:'musik',maju:p(t,21,29,'lurus'),putarY:mix(-24,18,p(t,20.5,26))});const s=p(t,24.4,25,'lurus');tombolApung(t,540,1640,'Unduh gratis',{k:p(t,22,22.7),tekan:s,ukuran:64});jariTekan(t,740,1660,.9,{k:p(t,23.2,24.1),tekan:s});ikonApung(t,190,1250,.95,{k:p(t,22.6,23.3),jenis:'bintang',warna:'#2746c7'});ikonApung(t,890,900,.95,{k:p(t,22.9,23.6),jenis:'obrolan'})}
+  teks('Fitur chat baru',540,300,112,t,-.4,4.8);teks('lebih cepat',540,300,120,t,5.2,10.1);teks('Kirim lokasi',540,300,116,t,10.6,15);teks('sekali sentuh',540,300,112,t,15.4,20.1);teks('Coba\nhari ini',540,300,116,t,20.6);
+  sapu(t,9);sapu(t,19)}

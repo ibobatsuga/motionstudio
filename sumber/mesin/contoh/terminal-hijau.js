@@ -1,0 +1,7 @@
+// Terminal Hijau: tiga perintah Git diketik, diagram perjalanan kode dengan paket, lalu bola dunia dari huruf
+function draw(t){langit({t});
+  if(t<10.15){terminal(t,540,1130,940,850,{k:p(t,.1,.7),judul:'proyek-saya',huruf:47,ketik:p(t,.6,8.4,'lurus'),baris:['$ git add .','# semua perubahan dipilih','$ git commit -m "halo dunia"','[main 3f9a2c1] halo dunia',' 2 files changed','+ 18 baris baru','$ git push','Mengirim objek: 100% (5/5)','✓ main -> main']})}
+  else if(t<20.15){alirKode(t,540,1200,960,1240,{a:.22*p(t,10.4,11.4)});simpulAscii(t,540,690,'folder kerja',{k:p(t,10.4,11.2),w:18,huruf:44});panahAscii(t,540,760,540,960,{k:p(t,11.2,11.8),paket:(t*.7)%1});simpulAscii(t,540,1030,'area staging',{k:p(t,11.6,12.4),w:18,huruf:44});panahAscii(t,540,1100,540,1300,{k:p(t,12.4,13),paket:(t*.7+.33)%1});simpulAscii(t,540,1370,'repo lokal',{k:p(t,12.8,13.6),w:18,huruf:44});panahAscii(t,540,1440,540,1620,{k:p(t,15.4,16),paket:(t*.7+.66)%1});simpulAscii(t,540,1690,'GitHub',{k:p(t,15.8,16.6),w:18,huruf:44,aktif:1})}
+  else{bolaAscii(t,540,1050,400,{k:p(t,20.3,21.6)});barAscii(t,540,1610,860,{k:p(t,21.4,22),nilai:p(t,21.8,27),label:'kode sampai ke semua orang'})}
+  teks('Tiga perintah',540,300,112,t,-.4,4.8);teks('add commit push',540,300,104,t,5.2,10.1);teks('Kode berpindah',540,300,108,t,10.6,15);teks('sampai GitHub',540,300,108,t,15.4,20.1);teks('Simpan,\nlalu bagikan',540,300,104,t,20.6);
+  sapu(t,9);sapu(t,19)}

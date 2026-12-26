@@ -1,0 +1,7 @@
+// Majalah Grunge: foto gitaris ditempel lakban, amplifier dengan huruf potongan, lalu tatapan mata bermahkota coretan
+function draw(t){langit({t});
+  if(t<10.15){cipratan(t,800,820,240,{k:p(t,.8,1.4),benih:4});fotokopi(t,520,1140,1.42,{k:p(t,.2,.9),isi:'gitaris',sudut:-5});lakban(t,330,690,330,{k:p(t,1,1.5),sudut:-28});coretan(t,560,900,330,{k:p(t,2,3),jenis:'lingkar',tinggi:300});fotokopi(t,840,1540,.72,{k:p(t,5.3,5.9),isi:'sepatu',sudut:9});lakban(t,300,1660,480,{k:p(t,6.2,6.8),teks:'TIGA AKOR',sudut:-6,warna:'#cf3a24'})}
+  else if(t<20.15){cipratan(t,260,900,250,{k:p(t,11,11.6),benih:9,warna:'#4c5c3a'});fotokopi(t,430,1040,1.12,{k:p(t,10.3,11),isi:'amplifier',sudut:-7});fotokopi(t,790,1180,.92,{k:p(t,11.4,12),isi:'mikrofon',sudut:8});hurufAcak(t,540,1600,'BERISIK',180,{k:p(t,12.6,14.2),sudut:-3});coretan(t,540,1745,720,{k:p(t,15.6,16.6),jenis:'garis',tebal:20})}
+  else{fotokopi(t,540,1130,1.45,{k:p(t,20.3,21),isi:'mata',sudut:3});coretan(t,540,790,420,{k:p(t,21.6,22.8),jenis:'mahkota',tebal:22});lakban(t,820,700,300,{k:p(t,21.2,21.7),sudut:30});coretan(t,250,1480,170,{k:p(t,23,23.8),jenis:'silang',tebal:22});hurufAcak(t,540,1660,'MALAM INI',150,{k:p(t,24,25.6),sudut:2})}
+  teks('Band indie',540,300,124,t,-.4,4.8);teks('tanpa label',540,300,120,t,5.2,10.1);teks('Suara kotor',540,300,120,t,10.6,15);teks('tapi jujur',540,300,124,t,15.4,20.1);teks('Datang,\nlompat',540,300,124,t,20.6);
+  sapu(t,9);sapu(t,19)}

@@ -44,10 +44,10 @@ export const brief=d=>{
   return o.join('\n')};
 
 // mandiri: prompt untuk disalin ke alat lain. narasi: kalimat suara beserta waktunya
-export const compose=(s,d,{mandiri,narasi}={})=>{
+export const compose=(s,d,{mandiri,narasi,tk}={})=>{
   const [W,H]=SIZE[d.rasio],[p0,p1,p2,p3,p4,p5]=s.pal,o=[];
   if(mandiri)o.push('Buat satu video motion graphic sampai jadi file MP4.','');
-  o.push(brief(d),'',`# Gaya: ${s.name}`,'Rupa: '+s.look,'Gerak: '+s.motion,`Warna: latar ${p0} dan ${p1}, teks ${ink(s.pal)}, aksen ${p3}, ${p4}, ${p5}`);
+  o.push(brief(d),'',`# Gaya: ${s.name}`,'Rupa: '+s.look,'Gerak: '+s.motion,`Warna: latar ${p0} dan ${p1}, teks ${tk||ink(s.pal)}, aksen ${p3}, ${p4}, ${p5}`);
   if(okHex(d.warna))o.push(`Warna brand ${d.warna.toUpperCase()} menggantikan aksen utama ${p3}. Jaga teks tetap terbaca.`);
   o.push(`Font: ${s.head} untuk judul, ${s.body} untuk teks lain (Google Fonts)`,'',
   '# Alur',`${d.durasi} detik, sekitar ${adeganUntuk(d.durasi)} adegan, paling banyak ${kataLayar(d.durasi)} kata di layar.`,

@@ -1,0 +1,10 @@
+// Dasbor Malam: ubin angka menyala satu per satu, grafik dengan kursor, lalu umpan dan cincin. Angka hanya ilustrasi
+function draw(t){langit({t});const j=(a,b)=>p(t,a,b);
+  if(t<10.15){pilihRentang(t,540,590,740,['Hari','Minggu','Bulan'],j(1,1.8)+j(4.8,5.5),{k:j(-.4,.3)});
+    panelAngka(t,300,880,456,430,{k:j(-.3,.6),maju:j(.1,2),judul:'Penonton',nilai:128.4,desimal:1,satuan:'rb',ubah:24,data:[3,4,3.6,5,4.8,6.4,8],ikon:'mata'});panelAngka(t,780,880,456,430,{k:j(.5,1.4),maju:j(.9,2.8),judul:'Pengikut baru',nilai:3260,ubah:12,data:[2,3,3.4,3.2,4.4,5,5.6],warna:P[4]});
+    panelAngka(t,300,1340,456,430,{k:j(1.3,2.2),maju:j(1.7,3.6),judul:'Tayang ulang',nilai:41,satuan:'%',ubah:6.5,data:[4,3.8,4.2,4.6,4.4,5,5.2]});panelAngka(t,780,1340,456,430,{k:j(2.1,3),maju:j(2.5,4.4),judul:'Berhenti di awal',nilai:18,satuan:'%',ubah:-3.2,data:[6,5.6,5.8,5,4.6,4.4,3.8],warna:P[5]});sorotPanel(t,300,880,456,430,{k:j(5.6,6.6)*(1-j(9.2,9.8))})}
+  else if(t<20.15){panelArea(t,540,920,936,640,{k:j(10,10.8),maju:j(10.4,12.8),judul:'Penonton harian',satuan:'rb',seri:[{nama:'Bulan ini',data:[8,11,10,15,14,19,24,22,28]},{nama:'Lalu',data:[7,8,9,9,11,12,12,14,15]}],label:['1','8','15','22','30'],kursor:t>13.4?.15+.73*j(13.4,16.6)+.02*Math.sin(t*1.6):null});
+    panelKolom(t,540,1500,936,460,{k:j(11.4,12.2),maju:j(11.8,14),judul:'Hari paling ramai',isi:[['Sen',12],['Sel',14],['Rab',13],['Kam',18],['Jum',22],['Sab',27],['Min',24]],satuan:' rb'})}
+  else{panelUmpan(t,540,900,936,600,{k:j(20.1,20.9),maju:p(t,20.4,22.6,'lurus'),judul:'Video teratas',isi:[['makan','Resep sambal bawang','32 rb'],['rumah','Rapikan dapur kecil','27 rb'],['uang','Belanja 50 ribu','21 rb'],['kompos','Tanam cabai di pot','16 rb']]});panelCincin(t,540,1480,936,460,{k:j(21.6,22.4),maju:j(22,24.4),judul:'Asal penonton',isi:[['Beranda',58],['Pencarian',27],['Bagikan',15]]})}
+  teks('Bulan ini naik',540,300,132,t,-.4,4.8);teks('penonton 24 persen',540,300,104,t,5.2,10.1);teks('Kapan ramainya?',540,300,120,t,10.6,15);teks('Sabtu malam',540,300,136,t,15.4,20.1);teks('Dapur paling dicari',540,300,104,t,20.6);
+  sapu(t,9);sapu(t,19)}

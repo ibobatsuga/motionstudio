@@ -1,0 +1,8 @@
+// Kinetik Tebal: kalimat semangat. Kata menumpuk, saling dorong, menembus layar, lalu berdetak bersama
+function draw(t){const j=(a,b)=>p(t,a,b),hitam='#0a0a0a',merah='#ff3b1d',kuning='#f5f02a';langit({t});
+  if(t<10.15){if(t<5.2)tumpukKata(t,['Jangan','Mudah','Menyerah'],{y:960,h:1440,mulai:[-.6,.5,1],ketuk:.8,warna:[hitam,hitam,merah],keluar:p(t,4.6,5.2,'lurus')});
+    if(t>4.9){dorongKata(t,['Jatuh','Bangun','Jatuh','Bangun'],{y:620,h:520,mulai:[5,6,7,8],warna:[kuning,hitam],latar:[hitam,merah]});dorongKata(t,['tujuh','delapan'],{y:1080,h:400,mulai:[5.3,6.5],warna:[hitam,kuning],latar:['#ffffff',hitam],arah:'tegak'});dorongKata(t,['kali','kali!'],{y:1420,h:280,mulai:[5.6,7.4],warna:[hitam,hitam],latar:[kuning,'#ffffff']})}}
+  else if(t<20.15){if(t<14.42){angkaHantam(t,540,860,880,760,'1%',{k:p(t,10.3,11.1,'lurus'),gema:merah});ketukHuruf(t,'tiap hari',540,1560,900,250,{k:p(t,11.2,12.2,'lurus')});simbolTebal(t,540,1720,.95,{k:p(t,11.8,12.6,'lurus'),jenis:'panah',putar:-90})}
+    if(t>14)balokWarna(t,540,960,1080,1920,{k:p(t,14.2,14.9,'lurus'),arah:'atas'});if(t>14.3){tumpukKata(t,['Lebih','baik','dari','kemarin'],{y:960,h:1420,mulai:[14.35,15,15.5,16],ketuk:.7,warna:[kuning,'#ffffff',kuning,merah]})}}
+  else{const k=p(t,25.6,26.8,'lurus');if(k<1){pitaKata(t,'coba lagi',520,150,{k:p(t,20.4,21.2),sudut:-7,laju:240,latar:merah,warna:'#ffffff'});pitaKata(t,'coba lagi',1460,150,{k:p(t,20.6,21.4),sudut:6,laju:-240});if(k<.02)gemaKata(t,'Mulai',540,985,900,330,{k:p(t,20.7,21.7,'lurus'),n:3,ketuk:.8})}if(k>0)tembusKata(t,'Mulai',{k,x:540,y:985,w:900,h:330});if(k>.6)tumpukKata(t,['Mulai','hari','ini'],{y:960,h:1420,mulai:[26.3,26.9,27.5],ketuk:.8,warna:[kuning,'#ffffff',kuning]})}
+  sapu(t,9);sapu(t,19)}

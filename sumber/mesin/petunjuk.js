@@ -3,7 +3,7 @@ import {TEBAL,adegan} from './data.js';
 import {SIZE,compose,ink,okHex} from './inti.js';
 
 let cur,D,narasi;
-const hexOk=()=>okHex(D.warna),isiBrief=()=>compose(cur,D,{narasi});
+const hexOk=()=>okHex(D.warna),isiBrief=tk=>compose(cur,D,{narasi,tk});
 // Mesin organik memakai WebGL2. Perangkat tanpa WebGL2 tetap memakai mesin biasa
 const bisaAir=(()=>{try{return !!new OffscreenCanvas(1,1).getContext('webgl2',{failIfMajorPerformanceCaveat:true}).getExtension('EXT_color_buffer_float')}catch{return false}})(),pakaiAir=()=>bisaAir&&!!cur.air;
 const petunjuk=gambar=>{

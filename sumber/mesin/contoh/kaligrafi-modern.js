@@ -1,0 +1,10 @@
+// Kaligrafi Modern: undangan nikah. Nama ditulis pena, kartu disegel, cincin bertaut, lalu ucapan terakhir
+function draw(t){const j=(a,b)=>p(t,a,b);langit({t});
+  if(t<10.15){if(t<5.4){const x=p(t,4.8,5.4);{const q=1-x,pn=x>0?0:1;tulisPena(t,'Rani',540,560,760,{k:q*(.35+.65*p(t,-.2,1.5,'lurus')),pena:pn,ukuran:360});tulisPena(t,'&',540,850,300,{k:q*p(t,1.6,2.2,'lurus'),pena:pn,ukuran:260,warna:P[3]});tulisPena(t,'Bima',540,1140,760,{k:q*p(t,2.2,3.6,'lurus'),pena:pn,ukuran:360});lengkungHias(t,540,1430,1,{k:q*p(t,3.4,4.6)});rangkaiBunga(t,290,1640,.86,{k:q*p(t,.6,3)});rangkaiBunga(t,880,1700,.62,{k:q*p(t,1.2,3.4),balik:1})}}
+    else{botolTinta(t,300,1560,1.05,{k:p(t,5.2,6)});kartuDeckle(t,540,1010,860,760,{k:p(t,5.3,6.4)});tulisPena(t,'Undangan\nnikah',540,900,620,{k:p(t,6.2,8.4,'lurus'),pena:1,emas:1,ukuran:250});teks('Sabtu, 12 Juni',540,1230,60,t,7.6,10.1,{f:B});tetesTinta(t,800,1610,110,{k:p(t,6.6,8)})}}
+  else if(t<20.15){if(t<15.3){const q=1-p(t,14.7,15.3);kartuDeckle(t,540,1110,860,1120,{k:q*p(t,10.2,11.2)});lengkungHias(t,540,760,.74,{k:q*p(t,10.8,12),jenis:'mahkota',emas:1});teks('Akad pukul 09.00',540,960,62,t,11.4,14.8,{f:B});teks('Resepsi pukul 11.00',540,1070,62,t,12,14.8,{f:B});teks('Taman Kenanga, Bogor',540,1180,58,t,12.6,14.8,{f:B});segelLilin(t,540,1480,1.05,{k:q*p(t,13,14.2,'lurus'),huruf:'R&B'});rangkaiBunga(t,220,1700,.55,{k:q*p(t,11,13)})}
+    else{rangkaiBunga(t,540,1180,1.25,{k:p(t,15.2,17.6),jenis:'karangan'});cincinKawin(t,540,1160,1.0,{k:p(t,15.8,17.8,'lurus')});burungGores(t,300,650,.42,{k:p(t,17,18.6)});burungGores(t,800,690,.42,{k:p(t,17.3,18.9),balik:1,fase:1.4})}
+    serpihEmas(t,{k:p(t,15.4,16.4),n:20})}
+  else{pitaSatin(t,540,1360,960,{k:p(t,20.3,22,'lurus')});tulisPena(t,'Kami tunggu\nkedatanganmu',540,880,900,{k:p(t,20.6,24.6,'lurus'),pena:1,ukuran:270});lengkungHias(t,540,1690,.9,{k:p(t,24.6,26.4),jenis:'gelung',emas:1});serpihEmas(t,{k:p(t,25,26.5)})}
+  teks('Goreskan tinta',540,330,140,t,5.7,10.1);teks('Hari bahagia',540,330,150,t,10.6,15);teks('Dua jadi satu',540,330,150,t,15.4,20.1);teks('Sampai jumpa',540,330,150,t,20.7);
+  sapu(t,9);sapu(t,19)}
